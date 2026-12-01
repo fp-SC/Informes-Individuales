@@ -257,13 +257,13 @@
         script.onerror = function() { reject(new Error('No se pudo cargar Google Picker.')); }; document.head.appendChild(script);
       });
     }
-    async function selectFolder() {
+    function selectFolder() {
       if (!PICKER_API_KEY || PICKER_API_KEY === 'PON_AQUI_CLAVE_API_PICKER') throw new Error('El administrador debe configurar la clave de Google Picker en la aplicación.');
-      const location = state.folderData || await callServer('carpetas');
-      await loadPicker();
-      if (!google.accounts.oauth2) throw new Error('No se pudo iniciar la autorización de Google Drive.');
+      const location = state.folderData;
+      if (!location) throw new Error('No se ha podido cargar la carpeta de informes. Vuelva a abrir Administración y revise el aviso mostrado.');
+      if (!window.google || !google.picker || !google.accounts || !google.accounts.oauth2) throw new Error('El selector de Google Drive aún no está preparado. Espere un momento o vuelva a abrir Administración.');
       const tokenClient = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.readonly', login_hint: state.user.email, callback: function(response) {
-        if (response.error || !response.access_token) { showError(new Error('No se autorizó el acceso a Google Drive.')); return; }
+        if (response.error || !response.access_token) { showError(new Error(response.error === 'access_denied' ? 'No se ha concedido el permiso de lectura de Google Drive.' : 'Google no ha autorizado el acceso a Drive. Compruebe los permisos de la aplicación en Google Cloud.')); return; }
         try {
           const view = new google.picker.DocsView(google.picker.ViewId.FOLDERS).setParent(location.rootId).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes('application/vnd.google-apps.folder').setMode(google.picker.DocsViewMode.LIST);
           const picker = new google.picker.PickerBuilder().addView(view).enableFeature(google.picker.Feature.NAV_HIDDEN).setOAuthToken(response.access_token).setDeveloperKey(PICKER_API_KEY).setAppId(PICKER_APP_ID).setOrigin(window.location.origin).setCallback(async function(data) {
@@ -274,7 +274,11 @@
           }).build();
           picker.setVisible(true);
         } catch (error) { showError(error); }
-      }, error_callback: function() { showError(new Error('No se pudo completar la autorización de Google Drive.')); } });
+      }, error_callback: function(error) {
+        if (error && error.type === 'popup_failed_to_open') showError(new Error('El navegador ha bloqueado la ventana de Google. Permita las ventanas emergentes para esta página y vuelva a intentarlo.'));
+        else if (error && error.type === 'popup_closed') showError(new Error('La ventana de autorización de Google se cerró antes de completar el acceso. Vuelva a intentarlo.'));
+        else showError(new Error('No se pudo completar la autorización de Google Drive. Revise las ventanas emergentes y los permisos de la aplicación.'));
+      } });
       tokenClient.requestAccessToken({ prompt: 'consent' });
     }
     async function refresh() {
@@ -311,7 +315,7 @@
       byId('students-course').addEventListener('change', renderStudents); byId('students-search').addEventListener('input', renderStudents);
       byId('students-select-all').addEventListener('change', function() { const selected = this.checked; const course = byId('students-course').value; const query = byId('students-search').value.trim().toLocaleLowerCase('es'); state.students.forEach(function(row, index) { if ((!course || row[4] === course) && (!query || row.slice(1, 4).join(' ').toLocaleLowerCase('es').includes(query))) { if (selected) state.selectedStudents.add(state.studentKeys[index]); else state.selectedStudents.delete(state.studentKeys[index]); } }); renderStudents(); });
       byId('delete-students').addEventListener('click', async function() { if (!state.selectedStudents.size) { showError(new Error('Seleccione al menos un alumno.')); return; } if (!confirm('¿Eliminar los alumnos seleccionados? Sus informes no se eliminarán.')) return; const button = this; setBusy(button, true); try { await callServer('eliminarAlumnos', Array.from(state.selectedStudents)); state.selectedStudents.clear(); await refresh(); } catch (error) { showError(error); } finally { setBusy(button, false); } });
-      byId('save-folder').addEventListener('click', async function() { const button = this; clearError(); setBusy(button, true); try { await selectFolder(); } catch (error) { showError(error); } finally { setBusy(button, false); } });
+      byId('save-folder').addEventListener('click', function() { clearError(); try { selectFolder(); } catch (error) { showError(error); } });
       byId('add-coordinator').addEventListener('click', function() { const email = byId('coordinator-email').value.trim().toLowerCase(); const course = byId('coordinator-course').value; if (!email || !course) { showError(new Error('Indique el correo y el curso.')); return; } if (!state.assignments.some(function(row) { return row[0] === email && row[1] === course; })) state.assignments.push([email, course]); byId('coordinator-email').value = ''; renderCoordinators(); });
       byId('save-coordinators').addEventListener('click', async function() { const button = this; setBusy(button, true); try { state.assignments = await callServer('guardarCoordinacion', state.assignments); renderCoordinators(); alert('Asignaciones guardadas.'); } catch (error) { showError(error); } finally { setBusy(button, false); } });
       byId('cancel-edit').addEventListener('click', function() { state.editingReportId = ''; state.editingDocumentId = ''; state.editingStudentKey = ''; state.legacyReport = false; this.classList.add('hidden'); byId('editing-label').textContent = 'Los archivos se guardarán en el Drive del centro.'; resetAssessment(); byId('course').value = ''; state.selectedCourse = ''; state.selectedStudent = ''; ['Nombre','Apellidos','DNI','Ciclo','modulo'].forEach(function(name) { byId(name).value = ''; }); updateStudents(); updateModules(); });
