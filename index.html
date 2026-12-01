@@ -23,7 +23,7 @@
   <div id="login" class="login"><div class="login-box"><h1>Acceso restringido</h1><p>Inicie sesión con su cuenta institucional.</p><p class="login-domain">Solo se permite el dominio @sagrado-corazon.es</p><div id="google-button" class="google-button"></div><div id="login-error" class="alert hidden" role="alert"></div><p id="login-status" class="hint">Cargando acceso institucional...</p></div></div>
   <header class="topbar hidden" id="topbar"><div class="topbar-inner"><div class="brand"><div class="brand-mark"><i class="ph ph-file-text" aria-hidden="true"></i></div><div><div class="brand-title">Informes de evaluación <span>Sagrado Corazón</span></div><div class="brand-sub">Formación profesional · Evaluación ordinaria</div></div></div><div class="account-wrap"><div class="account" id="account"></div><button id="logout" class="button secondary" type="button"><i class="ph ph-sign-out" aria-hidden="true"></i> Cerrar sesión</button></div></div></header>
   <div class="layout hidden" id="app">
-    <aside class="sidebar"><button class="nav-button active" id="nav-report" type="button"><i class="ph ph-note-pencil" aria-hidden="true"></i> Nuevo informe</button><button class="nav-button" id="nav-reports" type="button"><i class="ph ph-files" aria-hidden="true"></i> Informes generados</button><button class="nav-button hidden" id="nav-admin" type="button"><i class="ph ph-gear" aria-hidden="true"></i> Administración</button></aside>
+    <aside class="sidebar"><button class="nav-button active" id="nav-report" type="button"><i class="ph ph-note-pencil" aria-hidden="true"></i> Nuevo informe</button><button class="nav-button" id="nav-reports" type="button"><i class="ph ph-files" aria-hidden="true"></i> Informes generados</button><button class="nav-button hidden" id="nav-students" type="button"><i class="ph ph-users" aria-hidden="true"></i> Alumnado</button><button class="nav-button hidden" id="nav-admin" type="button"><i class="ph ph-gear" aria-hidden="true"></i> Administración</button></aside>
     <main>
       <div id="alert" class="alert hidden" role="alert"></div>
       <div id="loading" class="loading">Cargando datos y verificando acceso...</div>
@@ -55,15 +55,15 @@
           <div id="result" class="result hidden" role="status"></div>
         </form>
       </div>
-      <div id="reports" class="hidden"><div class="page-heading"><div><p class="eyebrow">Evaluación / Documentos</p><h1>Historial de informes</h1><p id="reports-description">Sus informes individuales.</p></div><button type="button" class="button secondary" id="refresh-reports"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Recargar</button></div><div class="reports-panel"><div class="grid"><div class="field"><label for="reports-course">Filtrar por curso</label><select id="reports-course"><option value="">Todos los cursos</option></select></div><div class="field"><label for="reports-search">Buscar alumno</label><input id="reports-search" type="search"></div></div><div class="table-wrap"><table><thead><tr><th>Alumno</th><th>Curso</th><th>Fecha</th><th>Módulo</th><th>Docente</th><th>Informe y acciones</th></tr></thead><tbody id="reports-list"></tbody></table></div><p id="reports-empty" class="empty hidden">No hay informes para esta selección.</p></div></div>
+      <div id="reports" class="hidden"><div class="page-heading"><div><p class="eyebrow">Evaluación / Documentos</p><h1>Historial de informes</h1><p id="reports-description">Sus informes individuales.</p></div><button type="button" class="button secondary" id="refresh-reports"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Recargar</button></div><div class="reports-panel"><div class="grid"><div class="field"><label for="reports-course">Filtrar por curso</label><select id="reports-course"><option value="">Todos los cursos</option></select></div><div class="field"><label for="reports-search">Buscar alumno</label><input id="reports-search" type="search"></div></div><div id="reports-selected" class="actions hidden"><span id="reports-selected-name" class="hint"></span><button type="button" id="reports-clear-student" class="button secondary">Ver todos</button></div><div class="table-wrap"><table><thead><tr><th>Alumno</th><th>Curso</th><th>Fecha</th><th>Módulo</th><th>Docente</th><th>Informe y acciones</th></tr></thead><tbody id="reports-list"></tbody></table></div><p id="reports-empty" class="empty hidden">No hay informes para esta selección.</p></div></div>
+      <div id="students" class="hidden"><div class="page-heading"><div><p class="eyebrow">Administración / Alumnado</p><h1>Listado de alumnado</h1></div></div><section class="reports-panel"><div class="grid"><div class="field"><label for="students-course">Curso</label><select id="students-course"><option value="">Todos los cursos</option></select></div><div class="field"><label for="students-search">Buscar alumno</label><input id="students-search" type="search"></div></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="students-select-all" aria-label="Seleccionar alumnos visibles"></th><th>Alumno</th><th>Curso</th><th>DNI / NIE</th><th>Informes</th></tr></thead><tbody id="students-list"></tbody></table></div><p id="students-empty" class="empty hidden">No hay alumnos para esta selección.</p><div class="actions"><button type="button" id="delete-students" class="button secondary">Eliminar seleccionados</button><span class="hint" id="students-count"></span></div></section></div>
       <div id="admin" class="hidden">
         <div class="page-heading"><div><p class="eyebrow">Configuración / Administración</p><h1>Datos y acceso</h1><p>Gestione los datos compartidos del centro.</p></div><span class="badge">Administración</span></div>
         <div class="admin-grid">
           <section class="admin-panel"><h2>Alumnado</h2><p>Importe el XLSX de Educamos o utilice la plantilla vacía. Se añadirán los alumnos que no estén ya registrados en el curso.</p><input type="file" id="students-file" accept=".xlsx"><div class="actions"><button type="button" class="button secondary" data-template="Alumnos">Descargar plantilla</button><button type="button" class="button primary" data-import="Alumnos">Importar alumnado</button></div></section>
           <section class="admin-panel"><h2>Módulos y resultados</h2><p>Una fila por resultado de aprendizaje. La carga reemplaza todo el catálogo.</p><input type="file" id="curriculum-file" accept=".xlsx"><div class="actions"><button type="button" class="button secondary" data-template="Modulos">Descargar plantilla</button><button type="button" class="button primary" data-import="Modulos">Importar catálogo</button></div></section>
         </div>
-        <section class="admin-access"><h2>Listado de alumnado</h2><div class="grid"><div class="field"><label for="students-course">Curso</label><select id="students-course"><option value="">Todos los cursos</option></select></div><div class="field"><label for="students-search">Buscar alumno</label><input id="students-search" type="search"></div></div><div class="table-wrap"><table><thead><tr><th><input type="checkbox" id="students-select-all" aria-label="Seleccionar alumnos visibles"></th><th>Alumno</th><th>Curso</th><th>DNI / NIE</th></tr></thead><tbody id="students-list"></tbody></table></div><p id="students-empty" class="empty hidden">No hay alumnos para esta selección.</p><div class="actions"><button type="button" id="delete-students" class="button secondary">Eliminar seleccionados</button><span class="hint" id="students-count"></span></div></section>
-        <section class="admin-access"><h2>Carpeta activa de informes</h2><div class="grid"><div class="field"><label for="folder-select">Carpeta de destino</label><select id="folder-select"></select></div><div class="field"><label for="folder-name">Crear subcarpeta</label><input id="folder-name" placeholder="Ejemplo: 2026-2027"></div></div><div class="actions"><button type="button" class="button secondary" id="save-folder">Seleccionar carpeta</button><button type="button" class="button secondary" id="create-folder">Crear y seleccionar</button></div><p class="footnote">Los informes nuevos se guardan en la carpeta activa; las versiones modificadas mantienen su carpeta original.</p></section>
+        <section class="admin-access"><h2>Carpeta activa de informes</h2><p id="folder-current" class="hint">Cargando carpeta...</p><div class="actions"><button type="button" class="button secondary" id="save-folder"><i class="ph ph-folder-open" aria-hidden="true"></i> Seleccionar carpeta en Drive</button></div><p class="footnote">Los informes nuevos se guardan en la carpeta activa; las versiones modificadas mantienen su carpeta original.</p></section>
         <section class="admin-access"><h2>Coordinación por curso</h2><p class="hint">Los coordinadores podrán consultar los PDF de los cursos asignados.</p><div class="grid"><div class="field"><label for="coordinator-email">Correo corporativo</label><input id="coordinator-email" type="email"></div><div class="field"><label for="coordinator-course">Curso</label><select id="coordinator-course"></select></div></div><div class="actions"><button type="button" class="button secondary" id="add-coordinator">Añadir asignación</button><button type="button" class="button primary" id="save-coordinators">Guardar asignaciones</button></div><div class="table-wrap"><table><thead><tr><th>Coordinador</th><th>Curso</th><th>Acción</th></tr></thead><tbody id="coordinators-list"></tbody></table></div></section>
         <section class="admin-access"><h2>Profesorado autorizado</h2><p class="hint">Un correo corporativo por línea. Los datos y las plantillas permanecen en el Drive del centro.</p><label for="access-list">Correos autorizados</label><textarea id="access-list" spellcheck="false"></textarea><div class="actions"><button type="button" class="button primary" id="save-access">Guardar autorizaciones</button></div><p class="footnote">Al retirar una autorización, revise los permisos de los informes ya compartidos con esa cuenta.</p></section>
       </div>
@@ -72,12 +72,14 @@
   <script>
     const URL_DEL_SCRIPT = 'https://script.google.com/macros/s/AKfycbwNu_KmQJxgD8pGC3-QNgmZKDsfCblnNiTCBCZhhPAbz21wAHdanfdFhIlA76ouf3z9/exec';
     const GOOGLE_CLIENT_ID = '523053820797-pgh6mp7hagllp1cdhul8l5j2lulb78g2.apps.googleusercontent.com';
+    const PICKER_API_KEY = 'AIzaSyB2eyBozqAYnUTyys7T7EUH1j7MrN5SPOQ';
+    const PICKER_APP_ID = '523053820797';
     const defaults = {
       Calificaciones: 'Las calificaciones parciales y de las evaluaciones se han de ver mediante la plataforma Educamos',
       Medidas: 'No procede',
       Pautas: 'Para favorecer la recuperación y superación del módulo profesional no superado, se proponen las siguientes actividades y pautas de trabajo, orientadas a reforzar los contenidos clave, mejorar el rendimiento y desarrollar las competencias propias del perfil profesional:\n\n1. Revisión y estudio de contenidos teóricos fundamentales, especialmente aquellos relacionados con los procedimientos técnicos y fundamentos del funcionamiento de sistemas y componentes específicos impartidos en clase.\n\n2. Elaboración de esquemas y resúmenes por bloques temáticos, que permitan al alumno organizar mejor la información y facilitar su comprensión y memorización.\n\n3. Planificación de un calendario de estudio estructurado y realista, con tiempos diarios o semanales dedicados a repaso, práctica y autoevaluación.\n\n4. Asistencia y participación activa en las tutorías o clases de refuerzo, para resolver dudas y recibir orientación directa del profesorado.\n\nEstas pautas deben ser acompañadas de un compromiso personal por parte del alumno, basado en la constancia, la responsabilidad y la actitud proactiva hacia su proceso de mejora y aprendizaje.'
     };
-    const state = { students: [], studentKeys: [], curriculum: [], reports: [], assignments: [], user: null, idToken: '', ras: [], selectedCourse: '', selectedStudent: '', selectedStudents: new Set(), editingReportId: '', editingDocumentId: '', editingStudentKey: '', legacyReport: false };
+    const state = { students: [], studentKeys: [], curriculum: [], reports: [], assignments: [], user: null, idToken: '', folderData: null, ras: [], selectedCourse: '', selectedStudent: '', selectedStudents: new Set(), reportStudentKey: '', reportStudentName: '', editingReportId: '', editingDocumentId: '', editingStudentKey: '', legacyReport: false };
     const byId = function(id) { return document.getElementById(id); };
     const text = function(value) { return String(value == null ? '' : value); };
     async function callServer(method) {
@@ -89,7 +91,7 @@
       if (method === 'guardarAccesos') payload = { emails: args[0] };
       if (method === 'guardarCoordinacion') payload = { assignments: args[0] };
       if (method === 'eliminarAlumnos') payload = { keys: args[0] };
-      if (method === 'guardarCarpeta') payload = { folderId: args[0], name: args[1] };
+      if (method === 'guardarCarpeta') payload = { folderId: args[0] };
       if (method === 'descargarPlantilla') payload = { tipo: args[0] };
       if (method === 'generarInforme') payload = { fields: args[0], studentKey: args[1], reportId: args[2], editorData: args[3], originalDocId: args[4] };
       if (method === 'obtenerInforme' || method === 'verPdf' || method === 'eliminarInforme') payload = { reportId: args[0] };
@@ -100,7 +102,7 @@
     }
     function showError(error) { const box = byId('alert'); box.textContent = error && error.message ? error.message : text(error); box.classList.remove('hidden'); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
     function clearError() { byId('alert').classList.add('hidden'); }
-    function showPage(page) { clearError(); ['report', 'reports', 'admin'].forEach(function(name) { byId(name).classList.toggle('hidden', page !== name); byId('nav-' + name).classList.toggle('active', page === name); }); }
+    function showPage(page) { clearError(); ['report', 'reports', 'students', 'admin'].forEach(function(name) { byId(name).classList.toggle('hidden', page !== name); byId('nav-' + name).classList.toggle('active', page === name); }); }
     function option(select, value, label) { const item = document.createElement('option'); item.value = value; item.textContent = label; select.appendChild(item); }
     function unique(values) { return Array.from(new Set(values.filter(Boolean))).sort(function(left, right) { return left.localeCompare(right, 'es'); }); }
     function setCourses() {
@@ -202,7 +204,7 @@
     function renderReports() {
       const list = byId('reports-list'); list.replaceChildren();
       const course = byId('reports-course').value; const query = byId('reports-search').value.trim().toLocaleLowerCase('es');
-      const visible = state.reports.filter(function(row) { return (!course || row[6] === course) && (!query || text(row[2]).toLocaleLowerCase('es').includes(query)); });
+      const visible = state.reports.filter(function(row) { return (!state.reportStudentKey || row[7] === state.reportStudentKey) && (!course || row[6] === course) && (!query || text(row[2]).toLocaleLowerCase('es').includes(query)); });
       visible.forEach(function(row) {
         const tr = document.createElement('tr');
         [row[2], row[6] || 'Sin asignar', row[0], row[3], row[1]].forEach(function(value) { const cell = document.createElement('td'); cell.textContent = text(value); tr.appendChild(cell); });
@@ -218,6 +220,7 @@
         tr.appendChild(files); list.appendChild(tr);
       });
       byId('reports-empty').classList.toggle('hidden', visible.length > 0);
+      byId('reports-selected').classList.toggle('hidden', !state.reportStudentKey); byId('reports-selected-name').textContent = state.reportStudentName;
       byId('reports-description').textContent = state.user.admin ? 'Informes generados por el profesorado.' : state.user.courses.length ? 'Sus informes y los de los cursos asignados.' : 'Informes generados con su cuenta.';
     }
     function renderStudents() {
@@ -228,7 +231,12 @@
         if ((course && row[4] !== course) || (query && !row.slice(1, 4).join(' ').toLocaleLowerCase('es').includes(query))) return;
         const key = state.studentKeys[index]; visible.push(key); const tr = document.createElement('tr'); const select = document.createElement('td');
         const check = document.createElement('input'); check.type = 'checkbox'; check.style.width = 'auto'; check.checked = state.selectedStudents.has(key); check.setAttribute('aria-label', 'Seleccionar ' + row.slice(1, 4).join(' ')); check.addEventListener('change', function() { if (check.checked) state.selectedStudents.add(key); else state.selectedStudents.delete(key); renderStudents(); }); select.appendChild(check); tr.appendChild(select);
-        [[row[2], row[3], row[1]].filter(Boolean).join(' '), row[4], row[7]].forEach(function(value) { const cell = document.createElement('td'); cell.textContent = text(value); tr.appendChild(cell); }); list.appendChild(tr);
+        const studentName = [row[2], row[3], row[1]].filter(Boolean).join(' ');
+        [studentName, row[4], row[7]].forEach(function(value) { const cell = document.createElement('td'); cell.textContent = text(value); tr.appendChild(cell); });
+        const reportsCell = document.createElement('td'); const count = state.reports.filter(function(report) { return report[7] === key; }).length;
+        const viewReports = document.createElement('button'); viewReports.type = 'button'; viewReports.className = 'button secondary'; viewReports.textContent = 'Ver informes (' + count + ')';
+        viewReports.addEventListener('click', function() { state.reportStudentKey = key; state.reportStudentName = studentName; byId('reports-course').value = ''; byId('reports-search').value = ''; renderReports(); showPage('reports'); });
+        reportsCell.appendChild(viewReports); tr.appendChild(reportsCell); list.appendChild(tr);
       });
       byId('students-empty').classList.toggle('hidden', visible.length > 0); byId('students-count').textContent = state.selectedStudents.size + ' seleccionados';
       byId('students-select-all').checked = visible.length > 0 && visible.every(function(key) { return state.selectedStudents.has(key); });
@@ -238,11 +246,40 @@
       state.assignments.forEach(function(row, index) { const tr = document.createElement('tr'); row.forEach(function(value) { const cell = document.createElement('td'); cell.textContent = text(value); tr.appendChild(cell); }); const cell = document.createElement('td'); cell.appendChild(actionButton('Quitar asignación', 'ph-trash', function() { state.assignments.splice(index, 1); renderCoordinators(); })); tr.appendChild(cell); list.appendChild(tr); });
     }
     function renderFolders(data) {
-      const select = byId('folder-select'); select.replaceChildren(); data.folders.forEach(function(folder) { option(select, folder.id, folder.name); }); select.value = data.selected;
+      state.folderData = data;
+      byId('folder-current').textContent = 'Carpeta actual: ' + data.selectedName;
+    }
+    function loadPicker() {
+      return new Promise(function(resolve, reject) {
+        function initialize() { gapi.load('picker', { callback: resolve, onerror: function() { reject(new Error('No se pudo cargar Google Picker.')); }, timeout: 15000, ontimeout: function() { reject(new Error('Google Picker tardó demasiado en responder.')); } }); }
+        if (window.gapi) { initialize(); return; }
+        const script = document.createElement('script'); script.src = 'https://apis.google.com/js/api.js'; script.onload = initialize;
+        script.onerror = function() { reject(new Error('No se pudo cargar Google Picker.')); }; document.head.appendChild(script);
+      });
+    }
+    async function selectFolder() {
+      if (!PICKER_API_KEY || PICKER_API_KEY === 'PON_AQUI_CLAVE_API_PICKER') throw new Error('El administrador debe configurar la clave de Google Picker en la aplicación.');
+      const location = state.folderData || await callServer('carpetas');
+      await loadPicker();
+      if (!google.accounts.oauth2) throw new Error('No se pudo iniciar la autorización de Google Drive.');
+      const tokenClient = google.accounts.oauth2.initTokenClient({ client_id: GOOGLE_CLIENT_ID, scope: 'https://www.googleapis.com/auth/drive.readonly', login_hint: state.user.email, callback: function(response) {
+        if (response.error || !response.access_token) { showError(new Error('No se autorizó el acceso a Google Drive.')); return; }
+        try {
+          const view = new google.picker.DocsView(google.picker.ViewId.FOLDERS).setParent(location.rootId).setIncludeFolders(true).setSelectFolderEnabled(true).setMimeTypes('application/vnd.google-apps.folder').setMode(google.picker.DocsViewMode.LIST);
+          const picker = new google.picker.PickerBuilder().addView(view).enableFeature(google.picker.Feature.NAV_HIDDEN).setOAuthToken(response.access_token).setDeveloperKey(PICKER_API_KEY).setAppId(PICKER_APP_ID).setOrigin(window.location.origin).setCallback(async function(data) {
+            if (data.action !== google.picker.Action.PICKED) return;
+            const folder = data.docs && data.docs[0];
+            if (!folder || !folder.id) { showError(new Error('No se pudo identificar la carpeta seleccionada.')); return; }
+            try { renderFolders(await callServer('guardarCarpeta', folder.id)); } catch (error) { showError(error); }
+          }).build();
+          picker.setVisible(true);
+        } catch (error) { showError(error); }
+      }, error_callback: function() { showError(new Error('No se pudo completar la autorización de Google Drive.')); } });
+      tokenClient.requestAccessToken({ prompt: 'consent' });
     }
     async function refresh() {
       const data = await callServer('cargarDatos'); state.user = data.user; state.students = data.students; state.studentKeys = data.studentKeys; state.curriculum = data.curriculum; state.reports = data.reports; state.assignments = data.assignments || [];
-      byId('account').textContent = data.user.email; byId('nav-admin').classList.toggle('hidden', !data.user.admin);
+      byId('account').textContent = data.user.email; byId('nav-admin').classList.toggle('hidden', !data.user.admin); byId('nav-students').classList.toggle('hidden', !data.user.admin);
       if (data.user.admin) byId('access-list').value = data.access.join('\n');
       setCourses(); renderReports(); if (data.user.admin) { renderStudents(); renderCoordinators(); }
     }
@@ -267,14 +304,14 @@
     document.addEventListener('DOMContentLoaded', async function() {
       Object.keys(defaults).forEach(function(key) { byId(key).value = defaults[key]; });
       const now = new Date(); byId('dia').value = String(now.getDate()); byId('mes').value = now.toLocaleDateString('es-ES', { month: 'long' }); byId('ano').value = String(now.getFullYear());
-      byId('nav-report').addEventListener('click', function() { showPage('report'); }); byId('nav-reports').addEventListener('click', function() { showPage('reports'); }); byId('nav-admin').addEventListener('click', function() { showPage('admin'); });
-      byId('nav-admin').addEventListener('click', async function() { try { renderFolders(await callServer('carpetas')); } catch (error) { showError(error); } });
+      byId('nav-report').addEventListener('click', function() { showPage('report'); }); byId('nav-reports').addEventListener('click', function() { state.reportStudentKey = ''; state.reportStudentName = ''; byId('reports-course').value = ''; byId('reports-search').value = ''; renderReports(); showPage('reports'); }); byId('nav-students').addEventListener('click', function() { showPage('students'); }); byId('nav-admin').addEventListener('click', function() { showPage('admin'); });
+      byId('reports-clear-student').addEventListener('click', function() { state.reportStudentKey = ''; state.reportStudentName = ''; renderReports(); });
+      byId('nav-admin').addEventListener('click', async function() { try { renderFolders(await callServer('carpetas')); if (PICKER_API_KEY !== 'PON_AQUI_CLAVE_API_PICKER') await loadPicker(); } catch (error) { showError(error); } });
       byId('reports-course').addEventListener('change', renderReports); byId('reports-search').addEventListener('input', renderReports);
       byId('students-course').addEventListener('change', renderStudents); byId('students-search').addEventListener('input', renderStudents);
       byId('students-select-all').addEventListener('change', function() { const selected = this.checked; const course = byId('students-course').value; const query = byId('students-search').value.trim().toLocaleLowerCase('es'); state.students.forEach(function(row, index) { if ((!course || row[4] === course) && (!query || row.slice(1, 4).join(' ').toLocaleLowerCase('es').includes(query))) { if (selected) state.selectedStudents.add(state.studentKeys[index]); else state.selectedStudents.delete(state.studentKeys[index]); } }); renderStudents(); });
       byId('delete-students').addEventListener('click', async function() { if (!state.selectedStudents.size) { showError(new Error('Seleccione al menos un alumno.')); return; } if (!confirm('¿Eliminar los alumnos seleccionados? Sus informes no se eliminarán.')) return; const button = this; setBusy(button, true); try { await callServer('eliminarAlumnos', Array.from(state.selectedStudents)); state.selectedStudents.clear(); await refresh(); } catch (error) { showError(error); } finally { setBusy(button, false); } });
-      byId('save-folder').addEventListener('click', async function() { const button = this; setBusy(button, true); try { renderFolders(await callServer('guardarCarpeta', byId('folder-select').value, '')); alert('Carpeta seleccionada.'); } catch (error) { showError(error); } finally { setBusy(button, false); } });
-      byId('create-folder').addEventListener('click', async function() { const button = this; const name = byId('folder-name').value.trim(); if (!name) { showError(new Error('Escriba un nombre para la carpeta.')); return; } setBusy(button, true); try { renderFolders(await callServer('guardarCarpeta', '', name)); byId('folder-name').value = ''; alert('Carpeta creada y seleccionada.'); } catch (error) { showError(error); } finally { setBusy(button, false); } });
+      byId('save-folder').addEventListener('click', async function() { const button = this; clearError(); setBusy(button, true); try { await selectFolder(); } catch (error) { showError(error); } finally { setBusy(button, false); } });
       byId('add-coordinator').addEventListener('click', function() { const email = byId('coordinator-email').value.trim().toLowerCase(); const course = byId('coordinator-course').value; if (!email || !course) { showError(new Error('Indique el correo y el curso.')); return; } if (!state.assignments.some(function(row) { return row[0] === email && row[1] === course; })) state.assignments.push([email, course]); byId('coordinator-email').value = ''; renderCoordinators(); });
       byId('save-coordinators').addEventListener('click', async function() { const button = this; setBusy(button, true); try { state.assignments = await callServer('guardarCoordinacion', state.assignments); renderCoordinators(); alert('Asignaciones guardadas.'); } catch (error) { showError(error); } finally { setBusy(button, false); } });
       byId('cancel-edit').addEventListener('click', function() { state.editingReportId = ''; state.editingDocumentId = ''; state.editingStudentKey = ''; state.legacyReport = false; this.classList.add('hidden'); byId('editing-label').textContent = 'Los archivos se guardarán en el Drive del centro.'; resetAssessment(); byId('course').value = ''; state.selectedCourse = ''; state.selectedStudent = ''; ['Nombre','Apellidos','DNI','Ciclo','modulo'].forEach(function(name) { byId(name).value = ''; }); updateStudents(); updateModules(); });
